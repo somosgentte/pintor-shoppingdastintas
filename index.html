@@ -304,7 +304,7 @@
         </div>
 
         <h1 class="font-display text-4xl sm:text-5xl xl:text-[54px] font-bold text-white leading-[1.06] tracking-tight">
-          O seu nome vai na parede.
+          Garanta seu 5% de cash back na indicação da obra.
           <span class="text-brand-yellow block mt-1">A loja parceira garante o seu lucro.</span>
         </h1>
 
@@ -350,7 +350,7 @@
              class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-slate-100 text-brand-ink font-extrabold text-sm sm:text-base transition-all active:scale-95">
             <span>📋 Mandar Lista de Obra Agora</span>
           </a>
-          <button onclick="openWhatsAppPartnership('hero_btn_parceiro')"
+          <button onclick="openWhatsAppPartnershipDailor('hero_btn_parceiro')"
                   class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-brand-green hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-brand-green/25 transition-all hover:-translate-y-0.5 active:scale-95">
             <span>Quero ser Pintor Parceiro →</span>
           </button>
@@ -1260,6 +1260,15 @@
     // =========================================================================
     // 4. OUTROS ATALHOS WHATSAPP, FAQ E BARRA DE SCROLL
     // =========================================================================
+        // Botão "Quero ser Pintor Parceiro" (hero): fala direto com o Dailor (número pessoal)
+    const WHATSAPP_NUMBER_DAILOR = '5551992148321';
+    function openWhatsAppPartnershipDailor(origin) {
+      const msg = `Olá, Dailor! 🛠️ Sou pintor profissional e quero conhecer as vantagens e ativar meu cadastro de *Pintor Parceiro* do Shopping das Tintas em Sapiranga.` + getUtmTag();
+      trackProEvent('whatsapp_conversion_pintor', { cta_origin: origin, destination: 'dailor_pessoal' });
+      showProToast('Abrindo WhatsApp do Dailor...');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER_DAILOR}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
     function openWhatsAppPartnership(origin) {
       const msg = `Olá, Shopping das Tintas! 🛠️ Sou pintor profissional e quero conhecer as vantagens e ativar meu cadastro de *Pintor Parceiro* em Sapiranga.`;
       launchWhatsAppPro(msg, origin);
